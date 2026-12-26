@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: express-api-deployment
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: express-api
+
+  template:
+    metadata:
+      labels:
+        app: express-api
+
+    spec:
+      containers:
+        - name: express-api
+          image: pubudul/express-api:v1
+          ports:
+            - containerPort: 5000
